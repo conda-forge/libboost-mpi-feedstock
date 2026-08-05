@@ -32,6 +32,12 @@ if [[ "${mpi}" == "impi-devel" ]]; then
 cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
 using mpi : ${PREFIX}/bin/mpicxx ;
 EOF
+elif [[ "${mpi}" == "mpi_serial" ]]; then
+    # mpi_serial ships only a static libmpi-serial.a + headers, no mpicc
+    # wrapper compiler, so Boost.Build's mpicc auto-detection can't be used.
+    cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
+using mpi : : <find-static-library>mpi-serial <search>${LIBRARY_PATH} <include>${INCLUDE_PATH} ;
+EOF
 else
 cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
 using mpi ;

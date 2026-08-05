@@ -4,3 +4,4 @@ mpi:
   - msmpi       # [win64]
   - impi-devel  # [linux64]
   - impi-devel  # [win64]
+  - mpi_serial  # [unix]
