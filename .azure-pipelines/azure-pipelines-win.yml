@@ -11,24 +11,7 @@ jobs:
       win_64_mpiimpi-devel:
         CONFIG: win_64_mpiimpi-devel
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: D:\\bld\\
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: D:\Miniforge
-      win_64_mpimpi_serial:
-        CONFIG: win_64_mpimpi_serial
-        UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: D:\\bld\\
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: D:\Miniforge
-      win_64_mpimpich:
-        CONFIG: win_64_mpimpich
-        UPLOAD_PACKAGES: 'True'
+        build_platform: win-64
         build_workspace_dir: D:\\bld\\
         free_disk_space: skip
         pagefile_size: 0
@@ -38,15 +21,7 @@ jobs:
       win_64_mpimsmpi:
         CONFIG: win_64_mpimsmpi
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: D:\\bld\\
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: D:\Miniforge
-      win_64_mpiopenmpi:
-        CONFIG: win_64_mpiopenmpi
-        UPLOAD_PACKAGES: 'True'
+        build_platform: win-64
         build_workspace_dir: D:\\bld\\
         free_disk_space: skip
         pagefile_size: 0
@@ -69,6 +44,7 @@ jobs:
         PYTHONUNBUFFERED: 1
         UPLOAD_PACKAGES: $(UPLOAD_PACKAGES)
         UPLOAD_TEMP: $(UPLOAD_TEMP)
+        build_platform: $(build_platform)
         flow_run_id: azure_$(Build.BuildNumber).$(System.JobAttempt)
         remote_url: $(Build.Repository.Uri)
         sha: $(Build.SourceVersion)
