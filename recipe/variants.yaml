@@ -1,7 +1,13 @@
 mpi:
-  - mpich       # [unix]
-  - openmpi     # [unix]
-  - msmpi       # [win64]
-  - impi-devel  # [linux64]
-  - impi-devel  # [win64]
-  - mpi_serial  # [unix]
+  - if: unix
+    then: mpich
+  - if: unix
+    then: openmpi
+  - if: win64
+    then: msmpi
+  - if: linux64
+    then: impi-devel
+  - if: win64
+    then: impi-devel
+  - if: unix
+    then: mpi_serial
