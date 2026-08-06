@@ -35,8 +35,13 @@ EOF
 elif [[ "${mpi}" == "mpi_serial" ]]; then
     # mpi_serial ships only a static libmpi-serial.a + headers, no mpicc
     # wrapper compiler, so Boost.Build's mpicc auto-detection can't be used.
+    # Use <library-file> (not <find-static-library>+<search>): the latter's
+    # <search> property leaks into boost_mpi's own build properties via
+    # requirement propagation, which makes Boost.Build's lib-generator treat
+    # the whole boost_mpi target as an external SEARCHED_LIB and silently
+    # skip compiling its sources.
     cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
-using mpi : : <find-static-library>mpi-serial <search>${LIBRARY_PATH} <include>${INCLUDE_PATH} ;
+using mpi : : <library-file>${LIBRARY_PATH}/libmpi-serial.a <include>${INCLUDE_PATH} ;
 EOF
 else
 cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
