@@ -12,6 +12,8 @@ cxx_compiler_version:
 - '14'
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
+impi_devel:
+- 2021.16.0
 mpi:
 - impi-devel
 mpich:
