@@ -8,6 +8,8 @@ cxx_compiler:
 - vs
 cxx_compiler_version:
 - '2022'
+impi_devel:
+- 2021.16.0
 mpi:
 - msmpi
 mpich:

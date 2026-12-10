@@ -48,16 +48,14 @@ CXX=${CXX_FOR_BUILD:-${CXX}} CC=${CC_FOR_BUILD:-${CC}} ./bootstrap.sh \
     --with-toolset=${TOOLSET} \
     --with-icu="${PREFIX}" || (cat bootstrap.log; exit 1)
 
-ADDRESS_MODEL="${ARCH}"
+ADDRESS_MODEL=64
 ARCHITECTURE=x86
 ABI="sysv"
 
-if [ "${ADDRESS_MODEL}" == "aarch64" ] || [ "${ADDRESS_MODEL}" == "arm64" ]; then
-    ADDRESS_MODEL=64
+if [[ "${target_platform}" == *-aarch64 ]] || [[ "${target_platform}" == *-arm64 ]]; then
     ARCHITECTURE=arm
     ABI="aapcs"
-elif [ "${ADDRESS_MODEL}" == "ppc64le" ]; then
-    ADDRESS_MODEL=64
+elif [[ "${target_platform}" == *-ppc64le ]]; then
     ARCHITECTURE=power
 fi
 

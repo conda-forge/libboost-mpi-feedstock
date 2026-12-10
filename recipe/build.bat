@@ -18,8 +18,8 @@ echo ; >> %SRC_DIR%\project-config.jam
 .\b2 install ^
     --build-dir=buildboost ^
     --prefix=%LIBRARY_PREFIX% ^
-    toolset=msvc-%VS_MAJOR%.0 ^
-    address-model=%ARCH% ^
+    toolset=msvc ^
+    address-model=64 ^
     variant=release ^
     threading=multi ^
     link=shared ^
