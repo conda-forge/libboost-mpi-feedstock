@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  version: "1.92.0"
+  build_number: 0
+  mpi_label: ${{ mpi | replace("-devel", "") }}
+
+package:
+  name: libboost-mpi
+  version: ${{ version }}
+
+source:
+  url: https://archives.boost.io/release/${{ version }}/source/boost_${{ version | replace(".", "_") }}.tar.gz
+  sha256: c4a3b310ddd2472416e091067166b0713be97c63f38c212c484ada022fd296ce
+  patches:
+    - if: not win
+      then: 5eff1ecc8413b0dc93a1ab047d7fed751e6cb40e.patch
+
+build:
+  number: ${{ build_number }}
+  string: mpi_${{ mpi_label }}_h${{ hash }}_${{ build_number }}
+
+requirements:
+  build:
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    # openmpi's wrapper is a binary: a runnable one is needed to query flags when cross-compiling
+    - if: build_platform != target_platform and mpi == "openmpi"
+      then: ${{ mpi }}
+  host:
+    - libboost-devel ${{ version }}.*
+    - ${{ mpi }}
+  run_constraints:
+    - libboost ${{ version }}.*
+  run_exports:
+    - libboost-mpi
+
+tests:
+  - package_contents:
+      lib:
+        - boost_mpi
+      files:
+        not_exists:
+          - if: unix
+            then: lib/libboost_mpi.a
+            else: Library/lib/libboost_mpi.lib
+
+about:
+  homepage: http://www.boost.org/
+  license: BSL-1.0
+  license_file: LICENSE_1_0.txt
+  summary: Free peer-reviewed portable C++ source libraries.
+
+extra:
+  recipe-maintainers:
+    - sdebionne
