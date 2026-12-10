@@ -32,6 +32,8 @@ if errorlevel 1 exit 1
 :: Remove all headers as we only build Boost.MPI libraries.
 rmdir /s /q %LIBRARY_INC%\boost
 
-:: Move dll's to LIBRARY_BIN
-move %LIBRARY_LIB%\boost*.dll "%LIBRARY_BIN%"
-if errorlevel 1 exit 1
+:: b2 installs DLLs into %LIBRARY_BIN% directly; move any that still land in %LIBRARY_LIB%.
+if exist %LIBRARY_LIB%\boost*.dll (
+    move %LIBRARY_LIB%\boost*.dll "%LIBRARY_BIN%"
+    if errorlevel 1 exit 1
+)

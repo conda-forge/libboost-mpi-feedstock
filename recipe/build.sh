@@ -32,6 +32,12 @@ if [[ "${mpi}" == "impi-devel" ]]; then
 cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
 using mpi : ${PREFIX}/bin/mpicxx ;
 EOF
+elif [[ "${mpi}" == "openmpi" && "${build_platform}" != "${target_platform}" ]]; then
+# Use the native wrapper from the build env, reporting flags for the target prefix.
+export OPAL_PREFIX="${PREFIX}"
+cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
+using mpi : ${BUILD_PREFIX}/bin/mpicxx ;
+EOF
 else
 cat <<EOF >> ${SRC_DIR}/tools/build/src/site-config.jam
 using mpi ;
@@ -77,6 +83,7 @@ fi
     link=shared \
     install-dependencies=off \
     toolset=${TOOLSET} \
+    cxxstd=17 \
     include="${INCLUDE_PATH}" \
     cxxflags="${CXXFLAGS}" \
     linkflags="${LINKFLAGS}" \
