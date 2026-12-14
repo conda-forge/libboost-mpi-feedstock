@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "1.92.0"
-  build_number: 0
+  build_number: 1
   mpi_label: ${{ mpi | replace("-devel", "") }}
 
 package:
