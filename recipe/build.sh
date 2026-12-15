@@ -48,7 +48,9 @@ LINKFLAGS="${LINKFLAGS} -L${LIBRARY_PATH}"
 
 CXXFLAGS="$(echo ${CXXFLAGS} | sed 's/ -march=[^ ]*//g' | sed 's/ -mcpu=[^ ]*//g' |sed 's/ -mtune=[^ ]*//g')" \
 CFLAGS="$(echo ${CFLAGS} | sed 's/ -march=[^ ]*//g' | sed 's/ -mcpu=[^ ]*//g' |sed 's/ -mtune=[^ ]*//g')" \
-CXX=${CXX_FOR_BUILD:-${CXX}} CC=${CC_FOR_BUILD:-${CC}} ./bootstrap.sh \
+./bootstrap.sh \
+    --cxx="${CXX_FOR_BUILD:-${CXX}}" \
+    --cxxflags="${BOOTSTRAP_CXXFLAGS}" \
     --prefix="${PREFIX}" \
     --with-libraries=mpi \
     --with-toolset=${TOOLSET} \

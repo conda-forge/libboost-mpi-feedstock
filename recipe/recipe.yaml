@@ -12,9 +12,6 @@ package:
 source:
   url: https://archives.boost.io/release/${{ version }}/source/boost_${{ version | replace(".", "_") }}.tar.gz
   sha256: 63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2
-  patches:
-    - if: not win
-      then: 5eff1ecc8413b0dc93a1ab047d7fed751e6cb40e.patch
 
 build:
   number: ${{ build_number }}
