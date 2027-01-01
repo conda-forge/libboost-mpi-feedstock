@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "1.93.0"
-  build_number: 1
+  build_number: 2
   mpi_label: ${{ mpi | replace("-devel", "") }}
 
 package:
@@ -30,7 +30,7 @@ requirements:
   run_constraints:
     - libboost ${{ version }}.*
   run_exports:
-    - libboost-mpi
+    - ${{ pin_subpackage("libboost-mpi", upper_bound="x.x", build="mpi_" ~ mpi_label ~ "_*") }}
 
 tests:
   - package_contents:
